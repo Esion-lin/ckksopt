@@ -1,0 +1,21 @@
+{
+  "H": 192,
+  "N": 65536,
+  "P_count": 5,
+  "Q_count": 23,
+  "arm": "R1_stock",
+  "body_autos": 36,
+  "cts_rmse_sample": 7.823006060917361e-12,
+  "decomps_with_T": 18,
+  "high_keys": 40,
+  "key": 1,
+  "key_bytes": 6880874973,
+  "logQP": 1433.9999549403938,
+  "max_rss_MiB": 11230.375,
+  "max_rss_bytes": 11775901696,
+  "mults": 191,
+  "n": 4096,
+  "procs": 4,
+  "table_bytes": 2803892224,
+  "total_keys": 50
+}

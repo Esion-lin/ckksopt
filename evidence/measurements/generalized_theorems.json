@@ -1,0 +1,355 @@
+{
+  "theorem1": [
+    {
+      "a": 4,
+      "b": 4,
+      "n": 16,
+      "S": 64,
+      "D": 36,
+      "D_plus_n_minus_1": 51,
+      "base_mults": 11,
+      "opt_mults": 8,
+      "mult_saving_pct": 27.2727,
+      "hits_2sqrt_n": true,
+      "max_func_err": 1.7763568394002505e-15
+    },
+    {
+      "a": 4,
+      "b": 8,
+      "n": 32,
+      "S": 128,
+      "D": 72,
+      "D_plus_n_minus_1": 103,
+      "base_mults": 19,
+      "opt_mults": 12,
+      "mult_saving_pct": 36.8421,
+      "hits_2sqrt_n": false,
+      "max_func_err": 3.552713678800501e-15
+    },
+    {
+      "a": 8,
+      "b": 4,
+      "n": 32,
+      "S": 128,
+      "D": 68,
+      "D_plus_n_minus_1": 99,
+      "base_mults": 15,
+      "opt_mults": 12,
+      "mult_saving_pct": 20.0,
+      "hits_2sqrt_n": false,
+      "max_func_err": 3.552713678800501e-15
+    },
+    {
+      "a": 8,
+      "b": 8,
+      "n": 64,
+      "S": 256,
+      "D": 136,
+      "D_plus_n_minus_1": 199,
+      "base_mults": 23,
+      "opt_mults": 16,
+      "mult_saving_pct": 30.4348,
+      "hits_2sqrt_n": true,
+      "max_func_err": 7.105427357601002e-15
+    },
+    {
+      "a": 8,
+      "b": 16,
+      "n": 128,
+      "S": 512,
+      "D": 272,
+      "D_plus_n_minus_1": 399,
+      "base_mults": 39,
+      "opt_mults": 24,
+      "mult_saving_pct": 38.4615,
+      "hits_2sqrt_n": false,
+      "max_func_err": 1.4210854715202004e-14
+    },
+    {
+      "a": 16,
+      "b": 8,
+      "n": 128,
+      "S": 512,
+      "D": 264,
+      "D_plus_n_minus_1": 391,
+      "base_mults": 31,
+      "opt_mults": 24,
+      "mult_saving_pct": 22.5806,
+      "hits_2sqrt_n": false,
+      "max_func_err": 7.105427357601002e-15
+    },
+    {
+      "a": 16,
+      "b": 16,
+      "n": 256,
+      "S": 1024,
+      "D": 528,
+      "D_plus_n_minus_1": 783,
+      "base_mults": 47,
+      "opt_mults": 32,
+      "mult_saving_pct": 31.9149,
+      "hits_2sqrt_n": true,
+      "max_func_err": 4.263256414560601e-14
+    },
+    {
+      "a": 16,
+      "b": 32,
+      "n": 512,
+      "S": 2048,
+      "D": 1056,
+      "D_plus_n_minus_1": 1567,
+      "base_mults": 79,
+      "opt_mults": 48,
+      "mult_saving_pct": 39.2405,
+      "hits_2sqrt_n": false,
+      "max_func_err": 4.263256414560601e-14
+    },
+    {
+      "a": 32,
+      "b": 16,
+      "n": 512,
+      "S": 2048,
+      "D": 1040,
+      "D_plus_n_minus_1": 1551,
+      "base_mults": 63,
+      "opt_mults": 48,
+      "mult_saving_pct": 23.8095,
+      "hits_2sqrt_n": false,
+      "max_func_err": 1.1368683772161603e-13
+    },
+    {
+      "a": 32,
+      "b": 32,
+      "n": 1024,
+      "S": 4096,
+      "D": 2080,
+      "D_plus_n_minus_1": 3103,
+      "base_mults": 95,
+      "opt_mults": 64,
+      "mult_saving_pct": 32.6316,
+      "hits_2sqrt_n": true,
+      "max_func_err": 5.684341886080802e-14
+    },
+    {
+      "a": 32,
+      "b": 64,
+      "n": 2048,
+      "S": 8192,
+      "D": 4160,
+      "D_plus_n_minus_1": 6207,
+      "base_mults": 159,
+      "opt_mults": 96,
+      "mult_saving_pct": 39.6226,
+      "hits_2sqrt_n": false,
+      "max_func_err": 1.1368683772161603e-13
+    },
+    {
+      "a": 64,
+      "b": 64,
+      "n": 4096,
+      "S": 16384,
+      "D": 8256,
+      "D_plus_n_minus_1": 12351,
+      "base_mults": 191,
+      "opt_mults": 128,
+      "mult_saving_pct": 32.9843,
+      "hits_2sqrt_n": true,
+      "max_func_err": 2.2737367544323206e-13
+    }
+  ],
+  "theorem3": {
+    "theorem3_cases": [
+      {
+        "a": 8,
+        "b": 8,
+        "r": 0,
+        "L": 8,
+        "certified_min_private_len": 8,
+        "universal_core": [
+          0,
+          7
+        ],
+        "universal_core_len": 8,
+        "adversarial_k2_achieved": 8
+      },
+      {
+        "a": 8,
+        "b": 8,
+        "r": 1,
+        "L": 9,
+        "certified_min_private_len": 6,
+        "universal_core": [
+          3,
+          5
+        ],
+        "universal_core_len": 3,
+        "adversarial_k2_achieved": 6
+      },
+      {
+        "a": 16,
+        "b": 16,
+        "r": 0,
+        "L": 16,
+        "certified_min_private_len": 16,
+        "universal_core": [
+          0,
+          15
+        ],
+        "universal_core_len": 16,
+        "adversarial_k2_achieved": 16
+      },
+      {
+        "a": 16,
+        "b": 16,
+        "r": 2,
+        "L": 18,
+        "certified_min_private_len": 12,
+        "universal_core": [
+          6,
+          11
+        ],
+        "universal_core_len": 6,
+        "adversarial_k2_achieved": 12
+      },
+      {
+        "a": 16,
+        "b": 16,
+        "r": 3,
+        "L": 19,
+        "certified_min_private_len": 10,
+        "universal_core": [
+          9,
+          9
+        ],
+        "universal_core_len": 1,
+        "adversarial_k2_achieved": 10
+      },
+      {
+        "a": 32,
+        "b": 32,
+        "r": 0,
+        "L": 32,
+        "certified_min_private_len": 32,
+        "universal_core": [
+          0,
+          31
+        ],
+        "universal_core_len": 32,
+        "adversarial_k2_achieved": 32
+      },
+      {
+        "a": 32,
+        "b": 32,
+        "r": 4,
+        "L": 36,
+        "certified_min_private_len": 24,
+        "universal_core": [
+          12,
+          23
+        ],
+        "universal_core_len": 12,
+        "adversarial_k2_achieved": 24
+      },
+      {
+        "a": 64,
+        "b": 64,
+        "r": 0,
+        "L": 64,
+        "certified_min_private_len": 64,
+        "universal_core": [
+          0,
+          63
+        ],
+        "universal_core_len": 64,
+        "adversarial_k2_achieved": 64
+      },
+      {
+        "a": 64,
+        "b": 64,
+        "r": 8,
+        "L": 72,
+        "certified_min_private_len": 48,
+        "universal_core": [
+          24,
+          47
+        ],
+        "universal_core_len": 24,
+        "adversarial_k2_achieved": 48
+      },
+      {
+        "a": 32,
+        "b": 64,
+        "r": 8,
+        "L": 72,
+        "certified_min_private_len": 48,
+        "universal_core": [
+          24,
+          47
+        ],
+        "universal_core_len": 24,
+        "adversarial_k2_achieved": 48
+      },
+      {
+        "a": 64,
+        "b": 32,
+        "r": 4,
+        "L": 36,
+        "certified_min_private_len": 24,
+        "universal_core": [
+          12,
+          23
+        ],
+        "universal_core_len": 12,
+        "adversarial_k2_achieved": 24
+      }
+    ]
+  },
+  "theorem4": {
+    "half_split": {
+      "R_H_upper": 0.34267196776855,
+      "candidate_H_lower": 0.48436501774027674,
+      "ratio_lower": 1.4134947217726024,
+      "s_min_lb": 0.022910991090026034,
+      "Q14_quantum": 2.2204460490564421e-16,
+      "perturbation_radii": {
+        "tau_1.0": {
+          "even_segment_max_linf_delta": 5.854322388136025e-17,
+          "even_segment_in_Q14_quanta": 0.26365524128018175,
+          "all_segment_max_linf_delta": 1.521731031288457e-17,
+          "all_segment_in_Q14_quanta": 0.06853267306067186,
+          "certified_lb_at_delta": 0.3426719677685501
+        },
+        "tau_1.25": {
+          "even_segment_max_linf_delta": 2.3147836226596487e-17,
+          "even_segment_in_Q14_quanta": 0.10424858661363533,
+          "all_segment_max_linf_delta": 8.239542301501245e-18,
+          "all_segment_in_Q14_quanta": 0.03710759964198437,
+          "certified_lb_at_delta": 0.42833995971068756
+        }
+      }
+    },
+    "column_revised": {
+      "R_H_upper": 0.34267196776855,
+      "candidate_H_lower": 0.46048575773832673,
+      "ratio_lower": 1.343809243390902,
+      "s_min_lb": 0.08287960107438112,
+      "Q14_quantum": 2.2204460490564421e-16,
+      "perturbation_radii": {
+        "tau_1.0": {
+          "even_segment_max_linf_delta": 4.8677045798111586e-17,
+          "even_segment_in_Q14_quanta": 0.21922192533701254,
+          "all_segment_max_linf_delta": 3.173104178262623e-17,
+          "all_segment_in_Q14_quanta": 0.1429039079607903,
+          "certified_lb_at_delta": 0.3426719677685501
+        },
+        "tau_1.25": {
+          "even_segment_max_linf_delta": 1.3281658142138483e-17,
+          "even_segment_in_Q14_quanta": 0.05981527066501976,
+          "all_segment_max_linf_delta": 1.0096211375738456e-17,
+          "all_segment_in_Q14_quanta": 0.04546929379359948,
+          "certified_lb_at_delta": 0.42833995971068756
+        }
+      }
+    }
+  }
+}

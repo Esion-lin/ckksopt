@@ -1,0 +1,18 @@
+{
+  "arm": "W_keyopt",
+  "body_autos": 33,
+  "decomps_with_T": 15,
+  "end_heap_alloc": 5058684304,
+  "end_heap_inuse": 5059698688,
+  "high_keys": 35,
+  "key": 1,
+  "key_bytes": 2960238781,
+  "max_rss_MiB": 8159.453125,
+  "max_rss_bytes": 8555806720,
+  "mults": 128,
+  "procs": 4,
+  "setup_heap_alloc": 4361119320,
+  "setup_heap_inuse": 4362436608,
+  "table_bytes": 603979776,
+  "total_keys": 46
+}

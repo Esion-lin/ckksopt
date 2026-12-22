@@ -1,0 +1,21 @@
+{
+  "H": 192,
+  "N": 65536,
+  "P_count": 5,
+  "Q_count": 23,
+  "arm": "W_opt29",
+  "body_autos": 29,
+  "cts_rmse_sample": 5.955956474545158e-12,
+  "decomps_with_T": 19,
+  "high_keys": 32,
+  "key": 1,
+  "key_bytes": 5763073845,
+  "logQP": 1433.9999549403938,
+  "max_rss_MiB": 11405.1875,
+  "max_rss_bytes": 11959205888,
+  "mults": 128,
+  "n": 4096,
+  "procs": 4,
+  "table_bytes": 1879048192,
+  "total_keys": 43
+}

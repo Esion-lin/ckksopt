@@ -1,0 +1,46 @@
+[
+  {
+    "arm": "R1_stock",
+    "body_autos": 36,
+    "decomps_with_T": 18,
+    "high_keys": 39,
+    "key_bytes": 3211905661,
+    "mults": 191,
+    "table_MiB": 859.5,
+    "table_bytes": 901251072,
+    "total_keys": 46
+  },
+  {
+    "arm": "R1_lateT",
+    "body_autos": 36,
+    "decomps_with_T": 18,
+    "high_keys": 39,
+    "key_bytes": 3211905661,
+    "mults": 191,
+    "table_MiB": 859.5,
+    "table_bytes": 901251072,
+    "total_keys": 46
+  },
+  {
+    "arm": "W_opt29",
+    "body_autos": 29,
+    "decomps_with_T": 19,
+    "high_keys": 31,
+    "key_bytes": 2746322341,
+    "mults": 128,
+    "table_MiB": 576,
+    "table_bytes": 603979776,
+    "total_keys": 49
+  },
+  {
+    "arm": "W_keyopt",
+    "body_autos": 33,
+    "decomps_with_T": 15,
+    "high_keys": 35,
+    "key_bytes": 2960238781,
+    "mults": 128,
+    "table_MiB": 576,
+    "table_bytes": 603979776,
+    "total_keys": 46
+  }
+]

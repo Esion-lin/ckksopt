@@ -1,0 +1,4 @@
+ZZt=H CHECKED norm2 units 2^-60: 23188724038334220166517
+Rx centre norm2, divided by d, units 2^-91: 4149160890322600803786619359
+RZ centre norm2, divided by d, units 2^-89: 56425612111418799166330050
+PASS

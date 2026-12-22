@@ -1,0 +1,18 @@
+{
+  "arm": "W_opt29",
+  "body_autos": 29,
+  "decomps_with_T": 19,
+  "end_heap_alloc": 4770605328,
+  "end_heap_inuse": 4771643392,
+  "high_keys": 31,
+  "key": 1,
+  "key_bytes": 2746322341,
+  "max_rss_MiB": 6990.890625,
+  "max_rss_bytes": 7330480128,
+  "mults": 128,
+  "procs": 4,
+  "setup_heap_alloc": 4147975488,
+  "setup_heap_inuse": 4149346304,
+  "table_bytes": 603979776,
+  "total_keys": 49
+}

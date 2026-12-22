@@ -1,0 +1,18 @@
+{
+  "arm": "R1_inplace",
+  "body_autos": 36,
+  "decomps_with_T": 18,
+  "end_heap_alloc": 5596483464,
+  "end_heap_inuse": 5597495296,
+  "high_keys": 39,
+  "key": 2,
+  "key_bytes": 3211905661,
+  "max_rss_MiB": 7406.78125,
+  "max_rss_bytes": 7766573056,
+  "mults": 191,
+  "procs": 4,
+  "setup_heap_alloc": 4910115168,
+  "setup_heap_inuse": 4911276032,
+  "table_bytes": 901251072,
+  "total_keys": 46
+}

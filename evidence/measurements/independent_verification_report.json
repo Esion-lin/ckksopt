@@ -1,0 +1,44 @@
+{
+  "generalized_theorems": {
+    "theorem1_configs_passed": 12,
+    "theorem3_cases_passed": 11,
+    "theorem4_half_split_delta_tau1": 5.854322388136025e-17,
+    "theorem4_revised_delta_tau1": 4.8677045798111586e-17
+  },
+  "round30_affine_psd": {
+    "half_split": {
+      "exact_ratio_float": 1.4134947217726024,
+      "target_lb": 1.4134,
+      "passed": true
+    },
+    "column_revised": {
+      "exact_ratio_float": 1.343809243390902,
+      "target_lb": 1.3438,
+      "passed": true
+    }
+  },
+  "round35_2_192": {
+    "discrete_space_size": "8^64 = 2^192",
+    "uniform_peak_ratio_lb": 9.578239,
+    "uniform_rmse_ratio_lb": 1.157728,
+    "passed": true
+  },
+  "crossparam_n1024": {
+    "mults": "95 -> 64",
+    "autos": "24 -> 21",
+    "W_toep_frob_ratio": 0.7436164752071724,
+    "W_toep_rmse_axis_regressions": 0,
+    "W_toep_peak_axis_regressions": 267,
+    "W_toep_residue_counterexample_ratio": 1.2704940949647465
+  },
+  "ablation_verified": true,
+  "benchmark_verified": true,
+  "isolated_and_n65536_verified": {
+    "n32768_p4_W_keyopt_cts": 0.852872708615912,
+    "n32768_p4_W_keyopt_total": 0.9209357409348784,
+    "n32768_p1_W_keyopt_cts": 0.8562040269600447,
+    "n32768_p1_W_keyopt_total": 0.9183240777332482,
+    "n65536_p4_W_keyopt_total": 0.6088694257793869,
+    "n65536_p4_W_keyopt_bits": 23.215817574900942
+  }
+}
