@@ -46,5 +46,5 @@ if __name__=='__main__':
     for k,arms in enumerate([plans,plans[::-1]],1):
         for arm in arms:
             print(k,arm,flush=True)
-            subprocess.run([ROOT/'build/bootexp','-mode=isolated',f'-arm={arm}',f'-seed={k}','-warmup=1','-trials=4',f'-out={path}/controls.csv',f'-meta={path}/{arm}-{k}.json'],env=dict(os.environ,GOMAXPROCS='4'),check=True)
+            subprocess.run([os.environ.get('CKKSOPT_EXE',ROOT/'build/bootexp'),'-mode=isolated',f'-arm={arm}',f'-seed={k}','-warmup=1','-trials=4',f'-out={path}/controls.csv',f'-meta={path}/{arm}-{k}.json'],env=dict(os.environ,GOMAXPROCS='4'),check=True)
     summarize(path,plans)

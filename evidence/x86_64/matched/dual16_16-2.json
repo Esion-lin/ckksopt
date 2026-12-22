@@ -1,0 +1,18 @@
+{
+  "arm": "dual16_16",
+  "body_autos": 37,
+  "decomps_with_T": 11,
+  "end_heap_alloc": 4968629536,
+  "end_heap_inuse": 4969979904,
+  "high_keys": 39,
+  "key": 2,
+  "key_bytes": 3299990021,
+  "max_rss_MiB": 6383.84765625,
+  "max_rss_bytes": 6693949440,
+  "mults": 128,
+  "procs": 4,
+  "setup_heap_alloc": 4702775352,
+  "setup_heap_inuse": 4704010240,
+  "table_bytes": 603979776,
+  "total_keys": 53
+}

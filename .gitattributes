@@ -1,0 +1,2 @@
+# Preserve the recorded bytes and line endings across Windows and Unix.
+evidence/x86_64/** -text whitespace=cr-at-eol

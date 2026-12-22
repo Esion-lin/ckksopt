@@ -1,0 +1,23 @@
+{
+  "go": {
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOHOSTARCH": "amd64",
+    "GOHOSTOS": "windows",
+    "GOOS": "windows",
+    "GOVERSION": "go1.27.4"
+  },
+  "cpu": "AMD Ryzen 5 5600 6-Core Processor",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "python": "3.12.16",
+  "logical_processors": 12,
+  "physical_bytes": 17099866112,
+  "available_bytes": 5946146816,
+  "available_commit": 5280116736,
+  "GOGC": 15,
+  "GOMAXPROCS": 4,
+  "CGO_ENABLED": 0,
+  "started_utc": "2026-12-22T08:45:49.432550+00:00",
+  "sha256": "3a56d1572fcd41b6f621f2874361b0c2929019cf7112357d1dfbf29e77998e91",
+  "build": "bootexp.exe: go1.27.4\n\tpath\tgithub.com/Esion-lin/ckksopt/cmd/bootexp\n\tmod\tgithub.com/Esion-lin/ckksopt\t(devel)\t\n\tdep\tgithub.com/ALTree/bigfloat\tv0.2.0\th1:AwNzawrpFuw55/YDVlcPw0F0cmmXrmngBHhVrvdXPvM=\n\tdep\tgithub.com/davecgh/go-spew\tv1.1.1\th1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=\n\tdep\tgithub.com/google/go-cmp\tv0.7.0\th1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=\n\tdep\tgithub.com/pmezard/go-difflib\tv1.0.0\th1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=\n\tdep\tgithub.com/stretchr/testify\tv1.10.0\th1:Xv5erBjTwe/5IxqUQTdXv5kgmIvbHo3QQyRwhJsOfJA=\n\tdep\tgithub.com/tuneinsight/lattigo/v6\tv6.2.0\th1:HZrksD5u87bOr/4hWHI1Jhps14Tafdvb84Fxmi3dou0=\n\tdep\tgolang.org/x/crypto\tv0.45.0\th1:jMBrvKuj23MTlT0bQEOBcAE0mjg8mK9RXFhRH6nyF3Q=\n\tdep\tgolang.org/x/exp\tv0.0.0-20250506013437-ce4c2cf36ca6\th1:y5zboxd6LQAqYIhHnB48p0ByQ/GnQx2BE33L8BOHQkI=\n\tdep\tgolang.org/x/sys\tv0.38.0\th1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc=\n\tdep\tgopkg.in/yaml.v3\tv3.0.1\th1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tDefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,httpservecontentmaxranges=1,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=windows\n\tbuild\tGOAMD64=v1\n"
+}

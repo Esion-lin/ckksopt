@@ -1,0 +1,72 @@
+{
+  "variant": "avx2",
+  "sha256": "1c2861f472da7839fd6dbc9f0f0605a084d4aaf1df7851a3a54bc1a0d16337d8",
+  "ring_mulx_sites": 0,
+  "vector_routines": {
+    "Add": {
+      "VPSRLQ": 3,
+      "VPADDQ": 1,
+      "VPSUBQ": 1,
+      "VZEROUPPER": 1
+    },
+    "AddLazy": {
+      "VPSRLQ": 3,
+      "VPADDQ": 1,
+      "VZEROUPPER": 1
+    },
+    "Sub": {
+      "VPSRLQ": 3,
+      "VPADDQ": 1,
+      "VPSUBQ": 2,
+      "VZEROUPPER": 1
+    },
+    "SubLazy": {
+      "VPSRLQ": 3,
+      "VPADDQ": 1,
+      "VPSUBQ": 1,
+      "VZEROUPPER": 1
+    },
+    "Reduce": {
+      "VPSRLQ": 6,
+      "VPMULUDQ": 4,
+      "VPADDQ": 1,
+      "VPSUBQ": 3,
+      "VZEROUPPER": 1
+    },
+    "ReduceLazy": {
+      "VPSRLQ": 6,
+      "VPMULUDQ": 4,
+      "VPADDQ": 1,
+      "VPSUBQ": 2,
+      "VZEROUPPER": 1
+    },
+    "Mul": {
+      "VPSRLQ": 13,
+      "VPMULUDQ": 11,
+      "VPADDQ": 11,
+      "VPSUBQ": 2,
+      "VZEROUPPER": 1
+    },
+    "MulLazy": {
+      "VPSRLQ": 13,
+      "VPMULUDQ": 11,
+      "VPADDQ": 11,
+      "VPSUBQ": 1,
+      "VZEROUPPER": 1
+    },
+    "MulAdd": {
+      "VPSRLQ": 13,
+      "VPMULUDQ": 11,
+      "VPADDQ": 12,
+      "VPSUBQ": 3,
+      "VZEROUPPER": 1
+    },
+    "MulLazyAddLazy": {
+      "VPSRLQ": 13,
+      "VPMULUDQ": 11,
+      "VPADDQ": 12,
+      "VPSUBQ": 1,
+      "VZEROUPPER": 1
+    }
+  }
+}

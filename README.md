@@ -2,6 +2,19 @@
 
 This repository evaluates a two-stage coefficient-to-slot transform for sparsely packed CKKS ciphertexts. The first stage writes two shifted copies of its output. A second-stage rotation can then serve both sides of a block boundary. For 4096 logical slots, the number of plaintext–ciphertext products falls from 191 to 128 with two rescalings.
 
+## Cross-platform results
+
+[Raw Windows trials](evidence/x86_64/) and [Apple silicon trials](evidence/measurements/) use the same two rescaling levels and four workers. The comparison below fixes both baby steps at 16 and repacks before the second rescaling. Each entry is one minus the median of eight within-build latency ratios against standard 6+6. Each layout has two processes in opposite batch orders, with four measured trials per process sharing keys.
+
+| Platform and build | CtS time saved | Refresh time saved |
+| --- | ---: | ---: |
+| Apple silicon | 16.7% | 7.9% |
+| Ryzen 5 5600, Windows v1 | 17.1% | 8.1% |
+| Ryzen 5 5600, Windows v3 | 16.7% | 8.7% |
+| Ryzen 5 5600, Windows v3 with shared AVX2 kernels | 16.3% | 8.4% |
+
+All three layouts in the AVX2 panel use the same vectorized routines. The differences between rows do not measure the speedup of AVX2 itself. See the [Windows reproduction instructions](docs/windows-x64.md) and [configuration guide](docs/labels.md).
+
 ## Start with the archived results
 
 Run the commands from the repository root. Verification uses make and the Python 3 standard library. Python 3.9 or later is recommended. Keep assertions enabled.
@@ -11,11 +24,11 @@ make verify
 make algebra
 ```
 
-The first command recomputes both affine bounds from the archived Gram data, checks the two discrete error witnesses from their contributions, checks the stored summaries and regenerates the statistics from CSV files in a temporary directory. The second command runs 12 numerical transform comparisons, checks 11 private-interval cases and evaluates perturbation radii. The names of the legacy theorem fields in the JSON records predate the paper's current numbering.
+The first command recomputes both affine bounds from the archived Gram data, checks the two discrete error witnesses from their contributions, checks the stored summaries and regenerates the statistics from CSV files in a temporary directory. It also compares the regenerated entries for Tables 2–4 and Figure 2 against the numerical data extracted from the article. The second command runs 12 numerical transform comparisons, checks 11 private-interval cases and evaluates perturbation radii. The names of the legacy theorem fields in the JSON records predate the paper's current numbering.
 
 ## Build and test
 
-Use Go 1.24 or later with Lattigo v6.2.0. Both Go modules include their dependency versions and checksums. The first build needs access to the modules unless they are cached. The Go programs use Unix resource accounting. The reported measurements came from macOS on Apple silicon with 24 GB of unified memory.
+Use Go 1.24 or later with Lattigo v6.2.0. Both Go modules include their dependency versions and checksums. The first build needs access to the modules unless they are cached. The original measurements came from macOS on Apple silicon with 24 GB of unified memory. The Windows driver records the process peak working set after the timed trials.
 
 ```sh
 make test
@@ -48,7 +61,7 @@ bash scripts/run-x86.sh
 bash scripts/run-x86.sh --full
 ```
 
-The driver checks the platform and build, replays the archived checks, runs the tuning and matched timing panels in reversed orders, then measures all three six-arm precision comparisons. Each invocation creates a private result directory under `build/x86.*` and prints its path. Keep `platform.txt`, `run.log`, `summary.txt`, the CSVs and the JSON metadata. The driver does not upload data. Published timings are from macOS arm64. No native x86 timings are claimed.
+The driver checks the platform and build, replays the archived checks, runs the tuning and matched timing panels in reversed orders, then measures all three six-arm precision comparisons. Each invocation creates a private result directory under `build/x86.*` and prints its path. Keep `platform.txt`, `run.log`, `summary.txt`, the CSVs and the JSON metadata. The driver does not upload data. The additional x86-64 measurements in this copy use native Windows.
 
 ## Interpretation
 

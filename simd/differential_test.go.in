@@ -1,0 +1,98 @@
+package ring
+
+import (
+	"math/rand"
+	"slices"
+	"testing"
+)
+
+// Exercise the public vector entry points, including the small-q Barrett fallback.
+// The expected coefficients come directly from the pinned upstream loops.
+func TestAVX2MatchesOriginal(t *testing.T) {
+	rng := rand.New(rand.NewSource(20261222))
+	for _, q := range []uint64{65537, 2147352577, 4294967291, 4294967311,
+		4503599628353537, 4503599627763713, (1 << 55) - 19, (1 << 60) + 7, (1 << 61) - 1} {
+		k, b := GenMRedConstant(q), GenBRedConstant(q)
+		type fn func([]uint64, []uint64, []uint64)
+		ops := []struct {
+			name     string
+			ref, vec fn
+		}{
+			{"add", func(x, y, z []uint64) { scalar_addvec(x, y, z, q) }, func(x, y, z []uint64) { addvec(x, y, z, q) }},
+			{"addlazy", scalar_addlazyvec, addlazyvec},
+			{"sub", func(x, y, z []uint64) { scalar_subvec(x, y, z, q) }, func(x, y, z []uint64) { subvec(x, y, z, q) }},
+			{"sublazy", func(x, y, z []uint64) { scalar_sublazyvec(x, y, z, q) }, func(x, y, z []uint64) { sublazyvec(x, y, z, q) }},
+			{"reduce", func(x, y, z []uint64) { scalar_reducevec(x, z, q, b) }, func(x, y, z []uint64) { reducevec(x, z, q, b) }},
+			{"reducelazy", func(x, y, z []uint64) { scalar_reducelazyvec(x, z, q, b) }, func(x, y, z []uint64) { reducelazyvec(x, z, q, b) }},
+			{"mul", func(x, y, z []uint64) { scalar_mulcoeffsmontgomeryvec(x, y, z, q, k) }, func(x, y, z []uint64) { mulcoeffsmontgomeryvec(x, y, z, q, k) }},
+			{"mullazy", func(x, y, z []uint64) { scalar_mulcoeffsmontgomerylazyvec(x, y, z, q, k) }, func(x, y, z []uint64) { mulcoeffsmontgomerylazyvec(x, y, z, q, k) }},
+			{"muladd", func(x, y, z []uint64) { scalar_mulcoeffsmontgomerythenaddvec(x, y, z, q, k) }, func(x, y, z []uint64) { mulcoeffsmontgomerythenaddvec(x, y, z, q, k) }},
+			{"mullazyaddlazy", func(x, y, z []uint64) { scalar_mulcoeffsmontgomerylazythenaddlazyvec(x, y, z, q, k) }, func(x, y, z []uint64) { mulcoeffsmontgomerylazythenaddlazyvec(x, y, z, q, k) }},
+		}
+		for _, n := range []int{8, 24, 1024, 32768} {
+			edge := []uint64{0, 1, q - 1, q, q + 1, 2*q - 1, 1<<32 - 1, 1 << 32, 1 << 63, ^uint64(0)}
+			x, y, z := make([]uint64, n), make([]uint64, n), make([]uint64, n)
+			for i := range x {
+				x[i], y[i], z[i] = rng.Uint64(), rng.Uint64(), rng.Uint64()
+				if i%2 == 0 {
+					x[i] %= q
+					y[i] %= q
+					z[i] %= q
+				}
+				if i < 100 {
+					x[i], y[i] = edge[i%10], edge[i/10]
+				}
+			}
+			for _, op := range ops {
+				for alias := 0; alias < 3; alias++ {
+					run := func(f fn) []uint64 {
+						h := make([]uint64, 3*n+4)
+						a, b, c := h[1:n+1], h[n+2:2*n+2], h[2*n+3:3*n+3]
+						copy(a, x)
+						copy(b, y)
+						copy(c, z)
+						if alias == 1 {
+							c = a
+						} else if alias == 2 {
+							c = b
+						}
+						f(a, b, c)
+						return h
+					}
+					got, want := run(op.vec), run(op.ref)
+					if !slices.Equal(got, want) {
+						for i := range got {
+							if got[i] != want[i] {
+								t.Fatalf("%s q=%d n=%d alias=%d index=%d got=%d want=%d", op.name, q, n, alias, i, got[i], want[i])
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+func BenchmarkAVX2Pointwise(b *testing.B) {
+	const n = 32768
+	const q uint64 = 4503599628353537
+	k := GenMRedConstant(q)
+	x, y, z := make([]uint64, n), make([]uint64, n), make([]uint64, n)
+	for i := range x {
+		x[i] = uint64(i) * 31337
+		y[i] = q - uint64(i)
+	}
+	for _, c := range []struct {
+		name string
+		f    func([]uint64, []uint64, []uint64, uint64, uint64)
+	}{
+		{"scalar", scalar_mulcoeffsmontgomerylazythenaddlazyvec},
+		{"avx2", mulcoeffsmontgomerylazythenaddlazyvec},
+	} {
+		b.Run(c.name, func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				c.f(x, y, z, q, k)
+			}
+		})
+	}
+}

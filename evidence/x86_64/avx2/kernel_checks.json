@@ -1,0 +1,25 @@
+{
+  "module": "github.com/tuneinsight/lattigo/v6",
+  "version": "v6.2.0",
+  "sum": "h1:HZrksD5u87bOr/4hWHI1Jhps14Tafdvb84Fxmi3dou0=",
+  "kernels": [
+    "Add",
+    "AddLazy",
+    "Sub",
+    "SubLazy",
+    "Reduce",
+    "ReduceLazy",
+    "Mul",
+    "MulLazy",
+    "MulAdd",
+    "MulLazyAddLazy"
+  ],
+  "tests": "go test -count=1 github.com/tuneinsight/lattigo/v6/ring",
+  "status": "passed",
+  "sha256": {
+    "vec_ops.go": "ae16e131ac52b6d9e77b4f878196868555653849505c50139e45bda559774bd7",
+    "ckks_avx2_amd64.s": "d426775a0173b2c53d17ee8a24b406646eb9283db465f4cb16fc1d48bae69daf",
+    "ckks_avx2_amd64.go": "0714c580e1eb55f49cb630f972ee225d7b7653550d7ca51cf51e4beb947ae28f",
+    "ckks_avx2_test.go": "0f4f371140c3ae9d8bfbc0af8cf3180c0c5bc6354478fa05e0790885f0caf7a9"
+  }
+}

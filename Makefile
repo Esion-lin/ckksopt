@@ -21,6 +21,10 @@ verify:
 	$(PYTHON) -B scripts/verify_all.py
 	$(PYTHON) -B scripts/replay.py
 	$(PYTHON) -B scripts/new_results.py
+	$(PYTHON) -B scripts/summarize_x64.py evidence/x86_64
+	$(PYTHON) -B scripts/compare_builds.py
+	$(PYTHON) -B scripts/storage_rows.py
+	$(PYTHON) -B scripts/check_paper.py
 
 reconstruct: build
 	bash scripts/reconstruct.sh

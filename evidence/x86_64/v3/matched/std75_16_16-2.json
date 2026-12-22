@@ -1,0 +1,18 @@
+{
+  "arm": "std75_16_16",
+  "body_autos": 40,
+  "decomps_with_T": 14,
+  "end_heap_alloc": 6017262112,
+  "end_heap_inuse": 6018465792,
+  "high_keys": 43,
+  "key": 2,
+  "key_bytes": 3551656901,
+  "max_rss_MiB": 6886.5625,
+  "max_rss_bytes": 7221084160,
+  "mults": 191,
+  "procs": 4,
+  "setup_heap_alloc": 5251759104,
+  "setup_heap_inuse": 5253029888,
+  "table_bytes": 901251072,
+  "total_keys": 53
+}

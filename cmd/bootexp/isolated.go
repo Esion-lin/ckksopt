@@ -13,7 +13,6 @@ import (
 	"runtime"
 	"runtime/debug"
 	"strconv"
-	"syscall"
 	"time"
 )
 
@@ -25,16 +24,6 @@ func evalR1InplaceEarlyTCtS(e *bt.Evaluator, x *rlwe.Ciphertext, cfg layoutCfg) 
 	must(e.Rescale(x, x))
 	x = applyTailT(e, x, cfg.n)
 	return x
-}
-
-func maxRSSBytes() int64 {
-	var ru syscall.Rusage
-	must(syscall.Getrusage(syscall.RUSAGE_SELF, &ru))
-	// Linux reports KiB. Darwin reports bytes.
-	if runtime.GOOS == "linux" {
-		return int64(ru.Maxrss) * 1024
-	}
-	return int64(ru.Maxrss)
 }
 
 func runIsolated(armName string, keySeed int, numTrials int, warmup int, outCSVPath string, metaPath string) {

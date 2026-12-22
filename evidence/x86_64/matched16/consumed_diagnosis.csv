@@ -1,0 +1,9 @@
+key,variant,stage,level,scale,rmse,max_err,amp_max
+1,consumed_real_square,pre_pack_ct0,0,2147614727,7.82523253701e-07,2.12008637042e-06,0.991533740783
+1,consumed_real_square,post_scaledown,0,4295229454,1.00005984625,0,3.39998785361
+1,consumed_rescaled_matched,pre_pack_ct0,0,2147483648,2.69820635356e-05,6.05123250996e-05,0.991594788052
+1,consumed_rescaled_matched,post_scaledown,0,4294967296,0.999998807908,0,3.40019744015
+2,consumed_real_square,pre_pack_ct0,0,2147614727,7.74894391752e-07,1.96039489637e-06,0.99153445782
+2,consumed_real_square,post_scaledown,0,4295229454,1.00005984625,0,3.39999021632
+2,consumed_rescaled_matched,pre_pack_ct0,0,2147483648,2.69633531962e-05,6.07203497869e-05,0.991595325492
+2,consumed_rescaled_matched,post_scaledown,0,4294967296,0.999998807908,0,3.40020001142
