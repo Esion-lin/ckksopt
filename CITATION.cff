@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the ckksopt implementation or its benchmark data."
+type: software
+title: "ckksopt experiments for sparse CKKS bootstrapping"
+authors:
+  - given-names: Tianpei
+    family-names: Lu
+  - given-names: Bingsheng
+    family-names: Zhang
+  - given-names: Zhan
+    family-names: Qin
+  - given-names: Shoumeng
+    family-names: Yan
+  - given-names: Cong
+    family-names: Wang
+  - given-names: Kui
+    family-names: Ren
+version: "83d6862"
+commit: "83d68627d6d62ad8039b1f577d10a84e49e6a0a5"
+date-released: "2026-12-22"
+repository-code: "https://github.com/Esion-lin/ckksopt"
+url: "https://github.com/Esion-lin/ckksopt/tree/83d68627d6d62ad8039b1f577d10a84e49e6a0a5"
