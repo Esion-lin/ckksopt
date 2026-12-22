@@ -38,17 +38,32 @@ Each target can be run separately. These are memory-intensive operations. Run on
 
 New measurements default to `build/results/`. Repeating a target replaces its earlier output there. To keep multiple runs, use a fresh folder, for example `make ablation CKKSOPT_RESULTS="$PWD/build/run-02"`. The discrete reconstruction uses Bash, Python, Go, a C++17 compiler and Apple Accelerate on macOS. It creates substantial scratch data in its own directory.
 
+## Reproduce on Linux x86-64
+
+Use a native x86-64 Linux host with Go 1.24 or later, Python 3.9 or later, GNU Make and Bash. Use a quiet machine with memory comparable to the 24 GB Apple silicon host or more. Leave several GB of free disk space for Go modules and generated tables. Run one of the following from the extracted repository.
+
+```sh
+bash scripts/run-x86.sh
+# To also run the original single-worker, four-worker and N=65536 experiments
+bash scripts/run-x86.sh --full
+```
+
+The driver checks the platform and build, replays the archived checks, runs the tuning and matched timing panels in reversed orders, then measures all three six-arm precision comparisons. Each invocation creates a private result directory under `build/x86.*` and prints its path. Keep `platform.txt`, `run.log`, `summary.txt`, the CSVs and the JSON metadata. The driver does not upload data. Published timings are from macOS arm64. No native x86 timings are claimed.
+
 ## Interpretation
 
-The primary latency comparison uses separate processes, matched input seeds and independent keys. Ratios are medians of paired times. The ablation shares the ciphertext entering the transform within a trial. The first eight inputs contribute to the main summary and the ninth tests a change in the declared scale. The (8,8) and (8,16) identifiers give the first and second baby-step sizes.
+The primary comparison fixes the (16,16) baby steps and repacks before the second rescaling on both sides. Four workers, two process orders, four trials per order and one warm-up per process give eight pairs. Timings pair input seeds across fresh keys. Precision comparisons use the same ciphertext in each arm. The two types of pairs are distinct.
 
-| Configuration | Products | Body automorphisms | Decompositions | CtS time ratio | Refresh time ratio |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Standard | 191 | 36 | 18 | 1.0000 | 1.0000 |
-| Dual copy (8,8) | 128 | 29 | 19 | 0.9694 | 0.9805 |
-| Dual copy (8,16) | 128 | 33 | 15 | 0.8529 | 0.9209 |
+| Layout | Products | Rotations | Decompositions | CtS ms | Refresh ms | Keys + tables GB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard 6+6 | 191 | 40 | 14 | 785.0 | 1595.9 | 4.453 |
+| Dual copy | 128 | 37 | 11 | 654.3 | 1473.2 | 3.904 |
 
-The table uses 16 paired trials with four workers at ring dimension 32768. Fresh measurements depend on the hardware, memory pressure and encryption randomness. Equality on ideal periodic inputs does not guarantee uniform accuracy after rounding. The two discrete lower bounds use different inputs.
+Median paired ratios are 0.832830 and 0.920817 for CtS and refresh latency. The (16,16) precision study gives ratios of 0.786796 and 1.000286 against standard with repacking first. Excluding the two diagnostic cases leaves 14 pairs per schedule. See [the reading guide](docs/labels.md) for denominators, control paths and raw measurements.
+
+## Reconstruct the public tables
+
+On Apple silicon with Apple Clang, Accelerate, Python and Go, run `make reconstruct`. This creates a fresh directory in `build/`. The generator reverses the BSGS pre-rotations, checks the baseline compression, compares all three dual-copy schedules and rebuilds the integer block bounds against both standard encodings. It then regenerates the projection weights, affine Gram records, window bounds and witnesses. Reconstruction uses exact hashes for the published tables and the projection weight matrix. Floating-point changes in table generation across platforms may change hashes. Portable verification from stored data uses `make verify`.
 
 ## Repository layout
 

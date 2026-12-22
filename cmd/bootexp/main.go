@@ -17,7 +17,7 @@ func resultPath(name string) string {
 }
 
 func main() {
-	mode := flag.String("mode", "", "Mode: ablation | crossparam | bench | isolated | n65536 | all")
+	mode := flag.String("mode", "", "Mode: ablation | ablation16 | matched16 | public | crossparam | bench | isolated | n65536 | all")
 	keys := flag.Int("keys", 2, "Number of independent keys")
 	trials := flag.Int("trials", 10, "Number of benchmark trials per key")
 	warmup := flag.Int("warmup", 2, "Warmup trials for isolated mode")
@@ -42,7 +42,13 @@ func main() {
 
 	switch *mode {
 	case "ablation":
-		runAblation(*keys)
+		runAblation(*keys, 2, 2)
+	case "public":
+		exportPublic()
+	case "ablation16":
+		runAblation(*keys, 2, 4)
+	case "matched16":
+		runAblation(*keys, 4, 4)
 	case "crossparam":
 		runCrossParam()
 	case "bench":
@@ -53,7 +59,7 @@ func main() {
 		runN65536(*arm, *seed, *trials, *warmup, *outCSV, *metaJSON)
 	case "all":
 		runCrossParam()
-		runAblation(*keys)
+		runAblation(*keys, 2, 2)
 		runBench(*keys, *trials)
 	default:
 		fmt.Fprintf(os.Stderr, "unknown mode: %s\n", *mode)

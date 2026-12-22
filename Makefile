@@ -4,9 +4,11 @@ export GOMAXPROCS ?= 4
 export CKKSOPT_RESULTS ?= $(CURDIR)/build/results
 export PYTHONDONTWRITEBYTECODE := 1
 
-.PHONY: help verify test build algebra crossparam ablation isolated interleaved discrete
+.PHONY: help verify test build reconstruct x86 algebra crossparam ablation isolated interleaved discrete
 help:
 	@printf '%s\n' 'make verify       Replay archived measurements and check bounds' \
+	  'make x86          Reproduce the tuned comparisons on Linux x86-64' \
+	  'make reconstruct  Regenerate operator certificates on Apple silicon' \
 	  'make test         Run Go tests and compile both Go modules' \
 	  'make algebra      Check factorization and interval cases' \
 	  'make crossparam   Generate n=1024 tables and compute their errors' \
@@ -18,6 +20,13 @@ verify:
 	$(PYTHON) -B certificates/affine/lift.py
 	$(PYTHON) -B scripts/verify_all.py
 	$(PYTHON) -B scripts/replay.py
+	$(PYTHON) -B scripts/new_results.py
+
+reconstruct: build
+	bash scripts/reconstruct.sh
+
+x86:
+	bash scripts/run-x86.sh
 
 build:
 	mkdir -p build

@@ -6,7 +6,7 @@ diagnosis (consumed_diagnosis.csv) to quantitatively disentangle:
   2. Rounding effect (Naive vs Toeplitz weighted feedback)
   3. Rescale-order effect (Rescale before T vs T before Rescale)
   4. Downstream noise-floor masking & extreme-value amplification mechanism
-  5. Consumed-level input root-cause diagnosis & fix
+  5. Squared-input stress case and scale metadata control
 """
 
 import csv
@@ -36,20 +36,20 @@ def main():
     res_dir = OUTPUT
     rows = load_ablation(res_dir / "ablation_6arm.csv")
 
-    # Separate original 8 scenarios (trials 0..7) vs trial 8 (consumed_rescaled_matched)
-    # and passing subset (trials 0,1,2,4,6 + trial 8)
+    # Exclude both scale diagnostics from the main statistics.
+    # The secondary subset also removes full-amplitude sign patterns.
     arms = ["R1_stock", "R1_lateT", "W_naive_earlyT", "W_naive_lateT", "W_toep_earlyT", "W_toep_lateT"]
     stages = ["table", "execution", "cts", "evalmod_diff_vs_R1", "refresh", "square", "cross", "mixed", "chain"]
 
-    summary = {"orig_16pairs": {}, "passing_10pairs": {}, "consumed_comparison": {}}
+    summary = {"valid_14pairs": {}, "passing_10pairs": {}, "consumed_comparison": {}}
 
-    print("=== 6-Arm Factorial Ablation: Median Ratios vs R1_stock (Original 16 Pairs: 2 keys x 8 scenarios) ===")
+    print("=== 6-Arm Factorial Ablation: Median Ratios vs R1_stock (14 pairs from two keys and seven inputs) ===")
     header = f"{'Arm':16s} | {'Table':>8s} | {'Exec':>8s} | {'CtS':>8s} | {'Refresh':>8s} | {'Sq_Max':>8s} | {'ChainMax':>8s} | {'WorstChM':>8s}"
     print(header)
     print("-" * len(header))
 
     for arm in arms:
-        sub = [r for r in rows if r["arm"] == arm and r["trial"] <= 7]
+        sub = [r for r in rows if r["arm"] == arm and r["trial"] < 7]
         by_st = defaultdict(list)
         for r in sub:
             by_st[r["stage"]].append(r)
@@ -70,7 +70,7 @@ def main():
                 "improved_max_cnt": sum(1 for x in ms if x < 1.0),
                 "n": len(rs),
             }
-        summary["orig_16pairs"][arm] = arm_stats
+        summary["valid_14pairs"][arm] = arm_stats
         print(
             f"{arm:16s} | "
             f"{arm_stats['table']['med_rmse_ratio']:8.5f} | "
@@ -115,8 +115,8 @@ def main():
             f"{arm_stats['chain']['worst_max_ratio']:8.5f}"
         )
 
-    print("\n=== Consumed-Level Comparison: trial 7 (level=0, scale=2^62/Q1) vs trial 8 (level=1, scale-matched) ===")
-    for tr, label in [(7, "consumed_level0"), (8, "consumed_level1_matched")]:
+    print("\n=== Consumed-Level Comparison: trial 7 (level=0, scale=2^62/Q1) vs trial 8 (level=0, declared scale reset) ===")
+    for tr, label in [(7, "consumed_level0"), (8, "declared_scale_reset")]:
         sub = [r for r in rows if r["trial"] == tr and r["arm"] in ("R1_stock", "W_toep_lateT")]
         summary["consumed_comparison"][label] = {}
         for arm in ("R1_stock", "W_toep_lateT"):

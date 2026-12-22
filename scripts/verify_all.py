@@ -117,7 +117,7 @@ def main():
     ab_path = RESULTS / "ablation_summary.json"
     if ab_path.exists():
         ab = json.loads(ab_path.read_text())
-        orig = ab["orig_16pairs"]
+        orig = ab["valid_14pairs"]
         assert orig["R1_lateT"]["execution"]["med_rmse_ratio"] < 0.25
         assert orig["W_toep_lateT"]["cts"]["med_rmse_ratio"] < 0.42
         assert abs(orig["W_toep_lateT"]["refresh"]["med_rmse_ratio"] - 1.0) < 0.02

@@ -339,6 +339,9 @@ func decodeTables(q ckks.Parameters, cfg layoutCfg, t tables, ms stages, dumpPre
 				stride := 1
 				if isR {
 					stride = 1 << (cfg.logS - m.LogDimensions.Cols)
+					if cfg.n == 4096 && i == 0 {
+						stride *= 2
+					}
 				}
 				coeff := make([]int64, 1+q.N()/stride)
 				coeff[0] = int64(k)

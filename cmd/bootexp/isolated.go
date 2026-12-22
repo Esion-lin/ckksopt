@@ -44,6 +44,7 @@ func runIsolated(armName string, keySeed int, numTrials int, warmup int, outCSVP
 
 	var candTbl *tables
 	var mults, bodyAutos, decomps int
+	plan, control := controls[armName]
 	switch armName {
 	case "R1_stock", "R1_inplace", "R1_lateT":
 		mults, bodyAutos, decomps = 191, 36, 18
@@ -53,14 +54,30 @@ func runIsolated(armName string, keySeed int, numTrials int, warmup int, outCSVP
 		t := encodeDualCopy(q, cfg, wShaped, [2]int{2, 2})
 		candTbl = &t
 		mults, bodyAutos, decomps = 128, 29, 19
-	case "W_keyopt":
+	case "W_keyopt", "dual16_16":
 		ms := genIdealStages(q, litD, cfg)
 		wShaped := shapeDualCopy(cfg, newDualCopyStages(ms, cfg), q, 1e-4)
-		t := encodeDualCopy(q, cfg, wShaped, [2]int{2, 4})
+		ratio := 2
+		if armName == "dual16_16" {
+			ratio = 4
+		}
+		t := encodeDualCopy(q, cfg, wShaped, [2]int{ratio, 4})
 		candTbl = &t
-		mults, bodyAutos, decomps = 128, 33, 15
+		mults, bodyAutos, decomps = 0, 1, 3
+		for _, m := range t {
+			_, g, b := m.BSGSIndex()
+			mults += len(m.Vec)
+			bodyAutos += len(g) + len(b) - 2
+			decomps += len(g)
+		}
+		req(t[1].N1 == 16 && t[0].N1 == 256*ratio)
 	default:
-		panic("unknown arm: " + armName)
+		if !control {
+			panic("unknown arm: " + armName)
+		}
+		var t tables
+		t, mults, bodyAutos, decomps = standardControl(q, litD, plan)
+		candTbl = &t
 	}
 
 	// Independent key generation
@@ -89,6 +106,9 @@ func runIsolated(armName string, keySeed int, numTrials int, warmup int, outCSVP
 		// Release unused stock C2SDFTMatrix when running W so RSS reflects true deployment memory!
 		boot.C2SDFTMatrix = bt.Evaluator{}.C2SDFTMatrix
 		tblBytes = tableBytes(*candTbl)
+		if control {
+			boot.C2SDFTMatrix.Matrices = useStandard(candTbl)
+		}
 	}
 	runtime.GC()
 	debug.FreeOSMemory()
@@ -141,7 +161,7 @@ func runIsolated(armName string, keySeed int, numTrials int, warmup int, outCSVP
 			ct = u
 		case "R1_inplace":
 			ct = evalR1InplaceEarlyTCtS(boot, up, cfg)
-		case "R1_lateT":
+		case "R1_lateT", "std66_16_16", "std75_16_8", "std75_16_16":
 			ct = evalR1LateTCtS(boot, up, cfg)
 		default:
 			ct = evalDualCopyCtS(boot, up, *candTbl, cfg, true)

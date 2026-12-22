@@ -24,7 +24,8 @@ type armSpec struct {
 	dec    stages
 }
 
-func runAblation(numKeys int) {
+func runAblation(numKeys, firstLogRatio, secondLogRatio int) {
+	req(secondLogRatio == 2 || secondLogRatio == 4)
 	cfg := newLayoutCfg(15, 12, 6, 6)
 	p, bp, litD, _ := makeBootstrapParams(12)
 	q := bp.BootstrappingParameters
@@ -32,9 +33,10 @@ func runAblation(numKeys int) {
 	wIdeal := newDualCopyStages(ms, cfg)
 	wShaped := shapeDualCopy(cfg, wIdeal, q, 1e-4)
 
+	fmt.Printf("LogBSGSRatios=%d,%d\n", firstLogRatio, secondLogRatio)
 	fmt.Println("=== Encoding 6-arm ablation tables (N=32768, n=4096, a=b=64) ===")
-	tNaive := encodeDualCopy(q, cfg, wIdeal, [2]int{2, 2})
-	tToep := encodeDualCopy(q, cfg, wShaped, [2]int{2, 2})
+	tNaive := encodeDualCopy(q, cfg, wIdeal, [2]int{firstLogRatio, secondLogRatio})
+	tToep := encodeDualCopy(q, cfg, wShaped, [2]int{firstLogRatio, secondLogRatio})
 	decNaive := decodeTables(q, cfg, tNaive, wIdeal, "")
 	decToep := decodeTables(q, cfg, tToep, wShaped, "")
 
@@ -59,6 +61,14 @@ func runAblation(numKeys int) {
 		"mixed_amplitude", "consumed_real_square", "consumed_rescaled_matched",
 	}
 
+	var tuned *tables
+	if firstLogRatio == 4 {
+		t, _, _, _ := standardControl(q, litD, controls["std66_16_16"])
+		tuned = &t
+		// Archive only the public tables, allowing exact cross-schedule checks.
+		decodeTables(q, cfg, t, ms, resultPath("R"))
+		decodeTables(q, cfg, tToep, wShaped, resultPath("W"))
+	}
 	for keyIdx := 1; keyIdx <= numKeys; keyIdx++ {
 		fmt.Printf("\n--- Ablation Key %d/%d ---\n", keyIdx, numKeys)
 		sk := rlwe.NewKeyGenerator(p).GenSecretKeyNew()
@@ -70,7 +80,7 @@ func runAblation(numKeys int) {
 		post := ckks.NewEvaluator(p, rlwe.NewMemEvaluationKeySet(pg.GenRelinearizationKeyNew(sk), gks...))
 		shifts := rlwe.GenXPow2NTT(p.RingQ(), p.LogN(), true)
 
-		// Build unified key set covering both R1 and W (step=8) so both run on identical sk/skQ!
+		// Build unified key set covering both R1 and both W schedules so both run on identical sk/skQ!
 		stock, skQ, e := bp.GenEvaluationKeys(sk)
 		must(e)
 		kg := rlwe.NewKeyGenerator(q)
@@ -81,7 +91,20 @@ func runAblation(numKeys int) {
 		for id, k := range stock.GaloisKeys {
 			ks.GaloisKeys[id] = k
 		}
-		for _, j := range []int{24, 40, 56, cfg.n, cfg.d} {
+		rotations := []int{24, 40, 56, cfg.n, cfg.d}
+		if tuned != nil {
+			for _, ts := range []tables{*tuned, tToep} {
+				for _, m := range ts {
+					_, g, b := m.BSGSIndex()
+					rotations = append(rotations, g...)
+					rotations = append(rotations, b...)
+				}
+			}
+		}
+		for _, j := range rotations {
+			if j == 0 {
+				continue
+			}
 			id := q.GaloisElement(j)
 			if ks.GaloisKeys[id] == nil {
 				ks.GaloisKeys[id] = kg.GenGaloisKeyNew(id, skQ)
@@ -92,6 +115,10 @@ func runAblation(numKeys int) {
 
 		boot, e := bt.NewEvaluator(bp, &ks)
 		must(e)
+		if tuned != nil {
+			boot.C2SDFTMatrix.Matrices = useStandard(tuned)
+			runtime.GC()
+		}
 		orig := boot.C2SDFTMatrix.Matrices
 		decR1 := decodeTables(q, cfg, tables{lt.LinearTransformation(orig[0]), lt.LinearTransformation(orig[1])}, ms, "")
 		qcoder := ckks.NewEncoder(q)
@@ -220,9 +247,13 @@ func runAblation(numKeys int) {
 			for _, arm := range arms {
 				var ct *rlwe.Ciphertext
 				if !arm.isW && !arm.lateT {
-					u, _, err := boot.CoeffsToSlots(up.CopyNew())
-					must(err)
-					ct = u
+					if tuned != nil {
+						ct = evalR1InplaceEarlyTCtS(boot, up.CopyNew(), cfg)
+					} else {
+						u, _, err := boot.CoeffsToSlots(up.CopyNew())
+						must(err)
+						ct = u
+					}
 				} else if !arm.isW && arm.lateT {
 					ct = evalR1LateTCtS(boot, up.CopyNew(), cfg)
 				} else {
@@ -326,6 +357,8 @@ func runAblation(numKeys int) {
 			}
 			cw.Flush()
 			dw.Flush()
+			must(cw.Error())
+			must(dw.Error())
 			fmt.Printf("  key=%d trial=%d (%s) done\n", keyIdx, trial, scen)
 		}
 	}

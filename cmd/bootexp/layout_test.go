@@ -59,3 +59,33 @@ func TestResultPath(t *testing.T) {
 		t.Fatal("output directory ignored")
 	}
 }
+
+// Check the alternative split on a periodic input against Lattigo's 6+6 DFT.
+func TestSplit(t *testing.T) {
+	_, bp, l, s := makeBootstrapParams(12)
+	c := newLayoutCfg(15, 12, 6, 6)
+	ref := genIdealStages(bp.BootstrappingParameters, l, c)
+	random := rand.New(rand.NewSource(2027))
+	x := make(vec, c.S)
+	for i := range x {
+		if i < c.n {
+			x[i] = complex(random.NormFloat64(), random.NormFloat64())
+		} else {
+			x[i] = x[i%c.n]
+		}
+	}
+	want := applyChain(ref, x, c, false)
+	for _, a := range []int{6, 7} {
+		alt := newLayoutCfg(15, 12, a, 12-a)
+		m := splitDiagonals(alt, s)
+		if len(m[0])+len(m[1]) != 191 {
+			t.Fatal("unexpected diagonal count")
+		}
+		got := applyChain(m, x, c, false)
+		for j := range got {
+			if cmplx.Abs(got[j]-want[j]) > 1e-13 {
+				t.Fatalf("log a=%d slot %d: %v, want %v", a, j, got[j], want[j])
+			}
+		}
+	}
+}
