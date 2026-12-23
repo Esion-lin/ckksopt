@@ -5,14 +5,12 @@ title: "ckksopt experiments for sparse CKKS bootstrapping"
 authors:
   - given-names: Tianpei
     family-names: Lu
-  - given-names: Bingsheng
-    family-names: Zhang
+  - given-names: Cong
+    family-names: Wang
   - given-names: Zhan
     family-names: Qin
   - given-names: Shoumeng
     family-names: Yan
-  - given-names: Cong
-    family-names: Wang
   - given-names: Kui
     family-names: Ren
 version: "83d6862"
